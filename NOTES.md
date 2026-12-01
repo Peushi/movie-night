@@ -126,4 +126,21 @@ is slower and needs the full address.
 The page and the API are now on the same origin, so the page uses a
 relative URL (/api/movies). It needs no public address, and CORS only
 applies between different origins. A POST to /api/movies answers 405,
-because the route only exports GET.
+because the route only exports GET
+
+## Lab 5, part 2
+
+### 1. Why the API still validates the rating
+Anyone can call the API without the form, so the server must check the
+data itself. For example, this sends a rating of 7 and gets a 422:
+curl -X POST -H "Content-Type: application/json" -d '{"author":"Sam","rating":7,"text":"Great dream heist."}' http://localhost:3000/api/movies/2/reviews
+
+### 2. revalidatePath and router.refresh()
+Without revalidatePath, the review is saved but the static page still
+shows the old version. revalidatePath tells Next.js to rebuild the page.
+router.refresh() gets the page again from the server without a full
+reload, but it does not rebuild the page itself.
+
+### 3. What changes with Prisma
+Only lib/movies.ts changes, because it is the only file that reads and
+writes the data. Everything else just calls its functions
