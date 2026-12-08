@@ -144,3 +144,15 @@ reload, but it does not rebuild the page itself.
 ### 3. What changes with Prisma
 Only lib/movies.ts changes, because it is the only file that reads and
 writes the data. Everything else just calls its functions
+
+## Lab 6
+
+### 1. Why addVote does not read, add one, then write
+If two votes arrive at the same time, both can read the same count and
+both write count + 1, so one vote is lost. The upsert with increment does
+it in one statement in the database, so 20 votes at once give 20 more.
+
+### 2. After git clone on a new computer
+npm install (it also runs prisma generate), cp .env.example .env,
+docker compose up -d, npx prisma migrate dev (creates the tables), then
+npm run reset-data (fills them).
